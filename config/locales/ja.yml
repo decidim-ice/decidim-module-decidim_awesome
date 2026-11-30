@@ -614,12 +614,28 @@ ja:
               ga_gid: 分析目的でユーザーを識別するために使用します。24時間後に有効期限が切れます。
               ga_main: 一意の識別子を割り当ててユーザーを識別するために使用されます。
               ga_property: GA4でセッション状態と特定のプロパティのカウンタを保持するために使用されます。
+              graphiql_doc_explorer_open: GraphQL API利用時にドキュメントパネルを開くかどうかを保存します
+              graphiql_editor_flex: GraphQL API利用時のタブ設定を保存します
+              graphiql_history_pane_open: GraphQL API利用時に履歴パネルを開くかどうかを保存します
+              graphiql_queries: GraphQL API利用時のクエリ履歴を保存します
+              graphiql_query: GraphQL API利用時に直前のクエリを保存します
+              graphiql_tab_state: GraphQL API利用時のタブ設定を保存します
+              gtm_dc: Google Tag Managerのタグ読み込みおよび診断に使用されます。
+              gtm_debug: Google Tag Managerのデバッグモード状態を保存します。
+              gtm_gcl_au: Googleサービスで広告測定のために使用されます。
+              hcaptcha_accessibility: hCaptchaチャレンジ用のアクセシビリティ関連の設定を保存します。
+              hcaptcha_session: チャレンジを検証するために一時的な hCaptcha セッション状態を保存します。
               jitsi_amp: Amplitude Analyticsが使用します
               jitsi_amplitude_unsent_identify: Amplitude Analyticsが使用します
               jitsi_amplitude_unset: Amplitude Analyticsが使用します
               jitsi_calendar_sync: カレンダー同期機能に使用します。
               jitsi_callstats_username: ユーザーセッションをJitsiに保存するために使用します。
               jitsi_dropbox: Dropbox統合機能に使用します。
+              jitsi_endpoint_id: Jitsiサーバーとの通信のために使用されます。
+              jitsi_known_domains: 既知のドメインのリストを保存します
+              jitsi_language: 言語設定を保存します
+              jitsi_prejoin: プレジョイン画面機能に使用されます。
+              jitsi_recent_list: 最近のリスト機能に使用されます。
               matomo_mtm_consent: Matomo トラッキングに対するユーザーの同意状態を保存します。
               matomo_pk_id: 訪問者ごとに一意の ID を保存し、再訪問した訪問者を識別するのに使います。
               matomo_pk_ref: 流入元の情報（ユーザーをこのウェブサイトに導いた参照元）を保存するために使います。
@@ -1123,6 +1139,8 @@ ja:
       data_consent:
         details:
           items:
+            _session_id:
+              expiration: セッション
             decidim-consent:
               expiration: 1年
             pwaInstallPromptSeen:
@@ -1140,6 +1158,7 @@ ja:
           autosaved_error: お使いのブラウザーではLocalStorageをサポートしていないため、フォームは自動保存されません。
           autosaved_retrieved: このフォームのデータは前回のセッションから復元しました
           autosaved_success: ローカルストレージにデータを保存しました
+          awesome_authorization_groups_placeholder: すべてのグループを許可
           drag_and_drop_image: ドラッグ＆ドロップで画像を追加できます
           hashtags: ハッシュタグ
           items: 項目
