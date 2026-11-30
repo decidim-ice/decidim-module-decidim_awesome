@@ -357,6 +357,17 @@ ja:
             members_count: ユーザー
             no_groups: 認証グループはまだ作成されていません
             out_of_sync: 未同期
+            sync: 本人認証を同期
+            sync_status: 同期ステータス
+            synced: 同期済み
+          new:
+            create: 作成
+            title: 新しい認証グループ
+          sync:
+            success: 同期を開始しました
+          update:
+            error: 認証グループの更新中にエラーが発生しました %{error}
+            success: 認証グループを更新しました
         checks:
           index:
             admin_head_tags: 管理者向けアプリケーションヘッダーに含まれる Awesome tags
@@ -368,6 +379,8 @@ ja:
             decidim-core: Coreモジュールより
             decidim-participatory_processes: 参加型プロセスモジュールから
             decidim-proposals: 提案モジュールより
+            decidim-system: システムモジュールより
+            decidim-verifications: 検証モジュールより
             decidim_update_available: '新しいバージョンが利用可能です: %{latest_version}'
             decidim_version: Decidim version %{version}
             errors:
@@ -410,6 +423,8 @@ ja:
           destroy_scoped_style:
             error: 'CSS box削除エラー: %{error}'
             success: CSS ボックス %{key} は正常に削除されました
+          disabled: 無効
+          enabled: 有効
           force_authorizations: 認証グループ
           form:
             additional_proposal_sortings:
@@ -946,7 +961,7 @@ ja:
           drag: ドラッグして並び替え
           edit_item: 項目を編集
           empty_item: 新しい空の項目
-          name: 素晴らしいグローバルメニュー
+          name: グローバルメニュー
           new_item: 新しい項目を追加
           presets: プリセット
           show_on_mobile: モバイル画面で表示
@@ -1042,6 +1057,15 @@ ja:
       session:
         authorization_is_required: プラットフォームのこの部分にアクセスするには、有効な認証 (%{authorizations}) でアカウントを承認する必要があります。
         login_and_authorization_is_required: プラットフォームのこの部分にアクセスするには、ログインしてアカウントを認証する必要があります。
+      status_colors:
+        blue: 青
+        gray: グレー
+        green: 緑
+        orange: オレンジ
+        pink: ピンク
+        purple: 紫色
+        red: 赤
+        yellow: 黄
       system:
         organizations:
           admin_allowed_authoritzations_help_html: |
@@ -1094,6 +1118,13 @@ ja:
           view_proposal: 提案を表示
   layouts:
     decidim:
+      data_consent:
+        details:
+          items:
+            decidim-consent:
+              expiration: 1年
+            pwaInstallPromptSeen:
+              expiration: 永続
       decidim_awesome:
         admin:
           maintenance:
