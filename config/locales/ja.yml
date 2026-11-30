@@ -588,6 +588,11 @@ ja:
           index:
             cannot_remove_default: デフォルトのカテゴリは削除できません
             confirm_reset: このカスタマイズを削除しますか？
+            description_html: |
+              Cookieのカテゴリと項目は、同意UIおよびドキュメントのみを制御します。<br>
+              設定を有効にするには、サードパーティ製のスクリプトやサービスが、同意が得られた後にのみ読み込まれるよう設定する必要があります。<br>
+              動画のiframe埋め込みについては、Decidimにすでに組み込みの同意処理機能が備わっているため、この追加のスクリプト設定は不要です。<br>
+              公式ガイドを参照してください：<a href="https://docs.decidim.org/en/develop/customize/data_consent.html#_adding_scripts_which_require_data_consent" target="_blank" rel="noopener">データ同意が必要なスクリプトの追加</a>。
             edit: カテゴリーを編集
             items: カテゴリ項目
             new: 新しいカテゴリ
@@ -597,6 +602,12 @@ ja:
             cancel: キャンセル
             save: 保存
             title: 新しいクッキーカテゴリ
+          script_config:
+            script_consent_help_html: |
+              <p>このカテゴリに紐付けられたスクリプトが同意を尊重するのは、<span class="label">data-consent="%{category}"</span> 属性を持つスクリプト内に追加された場合のみです。</p>
+              <p>追加先としては、<span class="label">app/views/layouts/decidim/_head_extra.html.erb</span> またはヘッダースニペット（有効になっている場合）が推奨されます。</p>
+              <p>例：</p><br><pre>%{example}</pre><br>
+              <p><span class="label">type="text/plain"</span> を指定しない場合、ユーザーのデータ同意設定は反映されません。<br>詳細は <a href="https://docs.decidim.org/en/develop/customize/data_consent.html#_adding_scripts_which_require_data_consent" target="_blank" rel="noopener">データ同意を必要とするスクリプトの追加</a> を参照してください。</p>
           update:
             error: 'クッキーカテゴリの更新中にエラーが発生しました: %{error}'
             success: クッキーカテゴリーを更新しました
@@ -636,6 +647,15 @@ ja:
               jitsi_language: 言語設定を保存します
               jitsi_prejoin: プレジョイン画面機能に使用されます。
               jitsi_recent_list: 最近のリスト機能に使用されます。
+              jitsi_settings: Jitsiの設定に使用されます。
+              jitsi_video_quality: ビデオ品質の永続的なストレージ機能に使用されます。
+              jitsi_virtual_background: ビデオ背景機能に使用されます。
+              linkedin_li_gc: LinkedIn サービスの同意状態を保存します。
+              linkedin_lidc: LinkedInでのルーティングとロードバランシングに使用されます。
+              linkedin_user_match_history: LinkedInキャンペーンの広告インタラクションタイミングとコンバージョンアトリビューションを追跡します。
+              maps_1p_jar: Googleマップの利用状況・設定、および広告のパーソナライズシグナルを保存します。
+              maps_consent: マップ埋め込みを使用する場合、Google サービスのユーザー同意状態を保存します。
+              maps_nid: Googleマップの設定とセキュリティ関連のブラウザ情報を保存します。
               matomo_mtm_consent: Matomo トラッキングに対するユーザーの同意状態を保存します。
               matomo_pk_id: 訪問者ごとに一意の ID を保存し、再訪問した訪問者を識別するのに使います。
               matomo_pk_ref: 流入元の情報（ユーザーをこのウェブサイトに導いた参照元）を保存するために使います。
@@ -720,6 +740,81 @@ ja:
                 ページ、提案、コメントに Vimeo の動画を埋め込んでいる場合は、これらの Cookie を追加してください。Vimeo はプレーヤーの設定の記憶や、再生時の操作の測定に使うことがあります。
 
                 推奨カテゴリー: 設定 または 分析と統計
+              youtube_embeds: |-
+                コンテンツ（提案やコメントなど）内でYouTube動画の埋め込みを許可する場合は、これらのCookieを追加してください。YouTubeは、動画の再生やユーザーの行動に関する情報を収集するアナリティクスおよびトラッキング用Cookieを設定します。
+
+                推奨カテゴリ：「設定」（動画がコンテンツの不可欠な一部である場合）、「アナリティクス」（トラッキング・統計用）、または「マーケティング」（広告目的で使用する場合）
+              youtube_nocookie: |-
+                YouTubeのプライバシー保護モード（youtube-nocookie.com）を使用する際は、これらのストレージキーを追加してください。これらは、プレイヤーの状態やデバイス/セッションの設定を保持するために使用されます。
+
+                推奨カテゴリ：設定
+            labels:
+              cloudflare_turnstile:
+                other: Cloudflare Turnstile (%{count} クッキー)
+              decidim_essential:
+                other: Decidim 基本機能 (%{count} cookies)
+              emoji_picker:
+                other: 絵文字ピッカー (%{count} クッキー)
+              facebook_pixel:
+                other: Facebookピクセル (%{count} クッキー)
+              google_analytics:
+                other: Google Analytics（%{count} クッキー）
+              google_maps_embeds:
+                other: Google Maps埋め込み(%{count} クッキー)
+              google_tag_manager:
+                other: Google Tag Manager (%{count} クッキー)
+              graphiql:
+                other: GraphiQL API エクスプローラー (%{count} クッキー)
+              hcaptcha:
+                other: hCaptcha (%{count} クッキー)
+              jitsi_meet:
+                other: Jitsi Meet (%{count} クッキー)
+              linkedin_insight:
+                other: LinkedIn Insight（%{count} クッキー）
+              matomo:
+                other: Matomo (%{count} クッキー)
+              openstreetmap_tiles:
+                other: OpenStreetMapタイル (%{count} クッキー)
+              recaptcha:
+                other: reCAPTCHA (%{count} クッキー)
+              vimeo_embeds:
+                other: Vimeo埋め込み(%{count} クッキー)
+              youtube_embeds:
+                other: YouTube埋め込み (%{count} クッキー)
+              youtube_nocookie:
+                other: YouTube no-cookie (%{count} クッキー)
+            services:
+              cloudflare_turnstile: Cloudflare Turnstile
+              decidim_essential: このウェブサイト
+              emoji_picker: このウェブサイト
+              facebook_pixel: Meta (Facebook)
+              google_analytics: Google Analytics
+              google_maps_embeds: Google Maps
+              google_tag_manager: Google Tag Manager
+              graphiql: このウェブサイト
+              hcaptcha: hCaptcha
+              jitsi_meet: Jitsi Meet
+              linkedin_insight: LinkedIn
+              matomo: Matomo
+              openstreetmap_tiles: OpenStreetMap
+              recaptcha: Google reCAPTCHA
+              vimeo_embeds: Vimeo
+              youtube_embeds: YouTube
+              youtube_nocookie: YouTube (プライバシー強化モード)
+          create:
+            error: 'クッキー項目の作成中にエラーが発生しました: %{error}'
+            success: クッキー項目を作成しました
+          create_preset:
+            error: プリセットクッキー項目の追加中にエラーが発生しました %{error}
+            not_found: プリセットがありません
+            success: プリセットクッキー項目を追加しました
+          destroy:
+            error: 'クッキー項目の削除中にエラーが発生しました: %{error}'
+            success: クッキー項目を削除しました
+          edit:
+            cancel: キャンセル
+            save: 保存
+            title: クッキー項目の編集
         custom_redirects:
           create:
             error: 'リダイレクトの作成中にエラーが発生しました: %{error}'
