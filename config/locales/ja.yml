@@ -815,6 +815,10 @@ ja:
             cancel: キャンセル
             save: 保存
             title: クッキー項目の編集
+          index:
+            edit: 項目を編集
+            new: 新しい項目
+            reset: カスタマイズの削除
         custom_redirects:
           create:
             error: 'リダイレクトの作成中にエラーが発生しました: %{error}'
