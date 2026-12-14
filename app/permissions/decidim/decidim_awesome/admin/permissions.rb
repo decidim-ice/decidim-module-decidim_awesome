@@ -25,6 +25,8 @@ module Decidim
               apply_admin_authorizations_permissions!
             when :admin_accountability
               apply_admin_accountability_permissions!
+            when :follow_up_questionnaires_inbox
+              allow! if config_enabled?(:follow_up_questionnaires)
             else
               allow!
             end

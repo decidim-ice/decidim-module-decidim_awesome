@@ -172,6 +172,30 @@ module Decidim::DecidimAwesome::Admin
       end
     end
 
+    context "when accessing follow_up_questionnaires_inbox" do
+      let(:feature) { :follow_up_questionnaires_inbox }
+
+      it { is_expected.to be true }
+
+      context "when follow_up_questionnaires is disabled" do
+        before { allow(Decidim::DecidimAwesome.config).to receive(:follow_up_questionnaires).and_return(:disabled) }
+
+        it_behaves_like "permission is not set"
+      end
+
+      context "when the user is not an organization admin" do
+        let(:user) { create(:user, :confirmed, organization:) }
+
+        it_behaves_like "permission is not set"
+      end
+
+      context "when the user is a participatory space admin" do
+        let(:user) { create(:process_admin, participatory_process: create(:participatory_process, organization:)) }
+
+        it_behaves_like "permission is not set"
+      end
+    end
+
     context "when accessing follow_up_questionnaire_messages" do
       let(:feature) { :follow_up_questionnaire_messages }
       let(:space) { create(:participatory_process, organization:) }

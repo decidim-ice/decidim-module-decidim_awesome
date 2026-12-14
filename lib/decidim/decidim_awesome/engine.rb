@@ -28,6 +28,10 @@ module Decidim
       config.to_prepare do
         Decidim::Organization.include(Decidim::DecidimAwesome::HasAuthorizationGroups) if DecidimAwesome.enabled?(:awesome_authorization_handler)
 
+        if DecidimAwesome.enabled?(:follow_up_questionnaires) && DecidimAwesome.enabled?(:follow_up_questionnaires_inbox)
+          Decidim::Forms::Response.include(Decidim::DecidimAwesome::HasFollowUpQuestionnaireInbox)
+        end
+
         if DecidimAwesome.enabled?(:force_authorizations)
           Decidim::LastActivity.include(Decidim::DecidimAwesome::LastActivityOverride)
           Decidim::OpenDataExporter.include(Decidim::DecidimAwesome::OpenDataExporterOverride)

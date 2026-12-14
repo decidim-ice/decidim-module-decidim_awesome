@@ -75,6 +75,12 @@ module Decidim
       true
     end
 
+    # Inbox for follow up questionnaires
+    # Enables the inbox for follow up questionnaires in the admin
+    config_accessor :follow_up_questionnaires_inbox do
+      true
+    end
+
     # Live chat widget linked to Telegram account or group
     # In the admin side only
     config_accessor :intergram_for_admins do
