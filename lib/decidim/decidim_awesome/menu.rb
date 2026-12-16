@@ -217,10 +217,12 @@ module Decidim
               allowed = Decidim::DecidimAwesome::Menu.follow_up_questionnaire_messages_allowed?(current_user, current_participatory_space)
 
               Decidim::DecidimAwesome::FollowUpQuestionnaire.for_space(current_participatory_space).ordered.each do |fuq|
+                messages_path = decidim_admin_decidim_awesome.follow_up_questionnaire_messages_path(fuq.decidim_questionnaire_id)
                 menu.add_item :"follow_up_questionnaire_#{fuq.id}",
                               translated_attribute(fuq.name),
-                              decidim_admin_decidim_awesome.follow_up_questionnaire_messages_path(fuq.decidim_questionnaire_id),
+                              messages_path,
                               icon_name: "questionnaire-line",
+                              active: is_active_link?(messages_path, :inclusive),
                               if: allowed
               end
             end
