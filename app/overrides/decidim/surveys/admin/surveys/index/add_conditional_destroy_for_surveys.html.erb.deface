@@ -1,0 +1,14 @@
+<!-- surround "li.dropdown__item:has(erb[loud]:contains('survey_path(survey), method: :delete'))" -->
+
+<% if allowed_to?(:destroy, :questionnaire, questionnaire: survey) %>
+  <%= render_original %>
+<% else %>
+  <li class="dropdown__item">
+    <div class="dropdown__button-disabled">
+      <%= with_tooltip t("decidim.decidim_awesome.admin.surveys.destroy_disabled"), class: :left do %>
+        <%= icon "delete-bin-line", class: "text-gray" %>
+        <span><%= t("actions.destroy", scope: "decidim.surveys") %></span>
+      <% end %>
+    </div>
+  </li>
+<% end %>

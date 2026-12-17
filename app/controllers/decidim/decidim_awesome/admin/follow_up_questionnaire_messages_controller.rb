@@ -8,19 +8,19 @@ module Decidim
       class FollowUpQuestionnaireMessagesController < Decidim::Admin::ApplicationController
         include Decidim::Paginable
         include Decidim::TranslatableAttributes
+        include Decidim::Admin::ParticipatorySpaceAdminContext
         include BreadcrumbHelpers
 
         helper Decidim::ResourceHelper
 
         before_action :follow_up_questionnaire
+        participatory_space_admin_layout
         before_action :enforce_messages_permission!
         before_action :participant, only: [:new, :create]
         before_action :ensure_processable_respondent!, only: [:new, :create]
         before_action :set_follow_up_questionnaire_breadcrumb, only: [:index, :new, :create]
 
-        helper_method :current_participatory_space, :respondent_details, :preview_response_path, :reply_to_email
-
-        layout "decidim/decidim_awesome/admin/application"
+        helper_method :respondent_details, :preview_response_path, :reply_to_email
 
         # Like the admin controllers of each space type, only the permissions of the current space are used.
         # Adding every space type makes the ones of other spaces deny what the current one allowed.
@@ -190,16 +190,9 @@ module Decidim
         end
 
         def set_follow_up_questionnaire_breadcrumb
-          add_breadcrumb_item translated_attribute(current_participatory_space.title),
-                              Decidim::ResourceLocatorPresenter.new(current_participatory_space).edit
-          add_breadcrumb_item translated_attribute(@follow_up_questionnaire.name), questionnaire_breadcrumb_url
+          parent_menu = Decidim::DecidimAwesome::Menu.admin_menu_for(current_participatory_space)
+          secondary_breadcrumb_menus << parent_menu if parent_menu
           add_breadcrumb_item I18n.t("follow_up_questionnaire_messages.new.title", scope: "decidim.decidim_awesome.admin") unless action_name == "index"
-        end
-
-        def questionnaire_breadcrumb_url
-          return if action_name == "index"
-
-          follow_up_questionnaire_messages_path(@follow_up_questionnaire.decidim_questionnaire_id)
         end
       end
     end

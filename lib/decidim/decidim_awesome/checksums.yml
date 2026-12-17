@@ -132,6 +132,9 @@ decidim-proposals:
   /app/views/decidim/proposals/admin/proposals/show.html.erb:
     decidim-0.32.0: 8beac85dc41b860a2cc83efa6fa97e42
     decidim-0.32.1: d66a83af72f94224299d035cf19036cd
+decidim-surveys:
+  /app/views/decidim/surveys/admin/surveys/index.html.erb:
+    decidim-0.32.0: 06a7757850893ea99d4bb2a6f37e6990
 decidim-verifications:
   /app/helpers/decidim/verifications/application_helper.rb:
     decidim-0.32.0: 9f40fba8f2f7f16d588b8bcad4300376

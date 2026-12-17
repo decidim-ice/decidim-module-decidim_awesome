@@ -179,6 +179,10 @@ module Decidim
             Decidim::Admin::SettingsHelper.include(Decidim::DecidimAwesome::Admin::SettingsHelperOverride)
             Decidim::Proposals::Permissions.include(Decidim::DecidimAwesome::Proposals::PermissionsOverride)
           end
+
+          if DecidimAwesome.enabled?(:follow_up_questionnaires) && Decidim.module_installed?(:surveys)
+            Decidim::Surveys::Admin::Permissions.include(Decidim::DecidimAwesome::Surveys::Admin::PermissionsOverride)
+          end
         end
       end
 

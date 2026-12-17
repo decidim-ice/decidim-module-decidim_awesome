@@ -9,7 +9,7 @@ module Decidim::DecidimAwesome
     subject { described_class }
 
     it "has overrides" do
-      expect(subject.overrides.to_h.length).to eq(8)
+      expect(subject.overrides.to_h.length).to eq(9)
     end
 
     it "has 3 modified files in admin" do
