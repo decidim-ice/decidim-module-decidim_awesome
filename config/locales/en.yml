@@ -1320,6 +1320,8 @@ en:
         scoped_styles:
           menu:
             title: Public frontend
+        surveys:
+          destroy_disabled: This survey is linked to a follow-up questionnaire and cannot be deleted.
         visibility:
           info_html: You can manage additional access restrictions using verifications
             with %{awesome_link}.
